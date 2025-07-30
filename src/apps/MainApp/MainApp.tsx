@@ -11,16 +11,16 @@ import {
 	GroupListPage
 } from 'src/pages';
 import { useAppDispatch, useAppSelector } from 'src/hooks';
-import { setContactsAsyncAction } from 'src/store/actions';
 import { Spinner } from 'src/components/Spinner';
 import { selectIsLoading } from 'src/store/selectors';
+import { setContactsThunk } from 'src/store/reducers';
 
 export const MainApp = () => {
 	const dispatch = useAppDispatch();
 	const isLoading = useAppSelector(selectIsLoading);
 
 	useEffect(() => {		
-		dispatch(setContactsAsyncAction());
+		dispatch(setContactsThunk())
 	}, [dispatch]);
 
 	if (isLoading) return <Spinner />;
