@@ -11,16 +11,15 @@ import {
 	GroupListPage
 } from 'src/pages';
 import { useAppDispatch, useAppSelector } from 'src/hooks';
-import { setContactsAsyncAction } from 'src/redux/actions';
+import { setContactsAsyncAction } from 'src/store/actions';
 import { Spinner } from 'src/components/Spinner';
-import { selectIsLoading } from 'src/redux/selectors';
+import { selectIsLoading } from 'src/store/selectors';
 
 export const MainApp = () => {
 	const dispatch = useAppDispatch();
 	const isLoading = useAppSelector(selectIsLoading);
 
-	useEffect(() => {
-		console.log('TESTUS')
+	useEffect(() => {		
 		dispatch(setContactsAsyncAction());
 	}, [dispatch]);
 

@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 import { ContactCard } from 'src/components/ContactCard';
 import { Empty } from 'src/components/Empty';
 import { useAppSelector } from 'src/hooks';
-import { selectContactById } from 'src/redux/selectors';
+import { selectContactById } from 'src/store/selectors';
 
 export const ContactPage: FC = () => {
 	const { contactId } = useParams<{ contactId: string }>();

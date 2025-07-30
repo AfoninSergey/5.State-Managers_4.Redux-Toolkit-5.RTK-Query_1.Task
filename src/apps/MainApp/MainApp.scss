@@ -46,3 +46,14 @@ a {
 a.active {
   color: rgb(78, 158, 255);
 }
+
+.row-cols-xxl-1 {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: wrap;	
+}
+
+.row-cols-xxl-1 .card, .row-cols-xxl-4 .card {
+	width: 190px;
+	font-size: 0.7rem;
+}

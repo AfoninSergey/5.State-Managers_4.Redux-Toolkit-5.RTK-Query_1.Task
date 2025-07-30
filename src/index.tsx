@@ -1,6 +1,6 @@
 import { Provider } from 'react-redux';
 import ReactDOM from 'react-dom/client';
-import { store } from './redux';
+import { store } from './store';
 import './index.scss';
 import { MainApp } from './apps/MainApp';
 import reportWebVitals from './reportWebVitals';
