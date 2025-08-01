@@ -4,7 +4,7 @@ import { GroupContactsCard } from 'src/components/GroupContactsCard';
 import { Empty } from 'src/components/Empty';
 import { ContactCard } from 'src/components/ContactCard';
 import { useAppSelector } from 'src/hooks';
-import { selectContactsByIds, selectGroupById } from 'src/redux/selectors';
+import { selectContactsByIds, selectGroupById } from 'src/store/selectors';
 
 export const GroupPage = () => {
 	const { groupId } = useParams<{ groupId: string }>();

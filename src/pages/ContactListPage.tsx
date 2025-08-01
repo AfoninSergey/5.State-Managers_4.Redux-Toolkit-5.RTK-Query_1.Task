@@ -2,7 +2,7 @@ import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { FilterForm } from 'src/components/FilterForm';
 import { useAppSelector } from 'src/hooks';
-import { selectAllContacts } from 'src/redux/selectors';
+import { selectAllContacts } from 'src/store/selectors';
 
 export const ContactListPage = () => {
 	const allContacts = useAppSelector(selectAllContacts);

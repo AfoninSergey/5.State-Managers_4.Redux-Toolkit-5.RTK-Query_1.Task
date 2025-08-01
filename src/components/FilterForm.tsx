@@ -1,12 +1,9 @@
 import { Formik } from 'formik';
 import { Col, Form, InputGroup, Row } from 'react-bootstrap';
-import { selectGroupContacts } from 'src/redux/selectors';
-import {
-	clearFiltersAction,
-	filterByGroupAction,
-	searchContactsAction
-} from 'src/redux/actions';
-import { useAppDispatch, useAppSelector } from 'src/hooks';
+import { selectGroupContacts } from 'src/store/selectors';
+import { useAppSelector } from 'src/hooks';
+import { clearFilters, filterByGroup, searchContacts } from 'src/store/reducers';
+import { useDispatch } from 'react-redux';
 
 export interface FilterFormValues {
 	name: string;
@@ -14,17 +11,17 @@ export interface FilterFormValues {
 }
 
 export const FilterForm = () => {
-	const groupContacts = useAppSelector(selectGroupContacts);
-	const dispatch = useAppDispatch();
+	const groupContacts = useAppSelector(selectGroupContacts);	
+	const dispatch = useDispatch();
 
-	const onSubmit = (fv: Partial<FilterFormValues>) => {
-		dispatch(clearFiltersAction());
-
-		if (fv.name) {
-			dispatch(searchContactsAction(fv.name));
+	const onSubmit = (fv: Partial<FilterFormValues>) => {	
+		dispatch(clearFilters());
+		
+		if (fv.name) {		
+			dispatch(searchContacts(fv.name))
 		}
-		if (fv.groupId) {
-			dispatch(filterByGroupAction(fv.groupId));
+		if (fv.groupId) {		
+			dispatch(filterByGroup(fv.groupId))
 		}
 	};
 
