@@ -1,8 +1,9 @@
 import { Formik } from 'formik';
 import { Col, Form, InputGroup, Row } from 'react-bootstrap';
 import { selectGroupContacts } from 'src/store/selectors';
-import { useAppDispatch, useAppSelector } from 'src/hooks';
+import { useAppSelector } from 'src/hooks';
 import { clearFilters, filterByGroup, searchContacts } from 'src/store/reducers';
+import { useDispatch } from 'react-redux';
 
 export interface FilterFormValues {
 	name: string;
@@ -10,8 +11,8 @@ export interface FilterFormValues {
 }
 
 export const FilterForm = () => {
-	const groupContacts = useAppSelector(selectGroupContacts);
-	const dispatch = useAppDispatch();
+	const groupContacts = useAppSelector(selectGroupContacts);	
+	const dispatch = useDispatch();
 
 	const onSubmit = (fv: Partial<FilterFormValues>) => {	
 		dispatch(clearFilters());

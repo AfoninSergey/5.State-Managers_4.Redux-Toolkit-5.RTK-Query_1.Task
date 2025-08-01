@@ -1,17 +1,21 @@
 import { combineReducers } from 'redux';
 import { configureStore } from '@reduxjs/toolkit';
-import thunkMiddlevare from 'redux-thunk';
-import { appSlice, contactsSlice } from './reducers';
+
+import { contactsApi, contactsSlice } from './reducers';
 
 const reducer = combineReducers({
 	contacts: contactsSlice.reducer,
-	app: appSlice.reducer
+	[contactsApi.reducerPath]: contactsApi.reducer
+	
 });
 
 export const store = configureStore(
 	{
-		reducer,
-		middleware: [thunkMiddlevare]
+		reducer,		
+		middleware(getDefaultMiddleware) {
+			return getDefaultMiddleware().concat(contactsApi.middleware)
+		},
+		
 	}	
 );
 
